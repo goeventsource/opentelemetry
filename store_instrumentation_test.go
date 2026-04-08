@@ -12,6 +12,7 @@ import (
 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
 
 	"github.com/goeventsource/goeventsource"
+
 	. "github.com/goeventsource/opentelemetry"
 )
 
