@@ -1,0 +1,43 @@
+import (
+    "context"
+
+    "go.opentelemetry.io/otel"
+    "go.opentelemetry.io/otel/codes"
+)
+
+{{ $decorator := (or .Vars.DecoratorName .Interface.Name) }}
+
+// {{$decorator}} implements {{.Interface.Type}} with OpenTelemetry tracing spans
+type {{$decorator}} struct {
+  {{.Interface.Type}}
+  _instance string
+}
+
+// New{{$decorator}} returns {{$decorator}}
+func New{{$decorator}} (base {{.Interface.Type}}, instance string) *{{$decorator}} {
+  d := &{{$decorator}} {
+    {{.Interface.Name}}: base,
+    _instance: instance,
+  }
+
+  return d
+}
+
+{{range $method := .Interface.Methods}}
+  {{if $method.AcceptsContext}}
+    // {{$method.Name}} implements {{$.Interface.Type}}
+func (_d *{{$decorator}}) {{$method.Declaration}} {
+  ctx, _span := otel.Tracer(_d._instance).Start(ctx, "{{$.Interface.Type}}.{{$method.Name}}")
+  defer func() {
+    {{- if $method.ReturnsError}}
+    if err != nil {
+      _span.RecordError(err)
+      _span.SetStatus(codes.Error, err.Error())
+    }
+    {{end}}
+    _span.End()
+  }()
+  {{$method.Pass (printf "_d.%s." $.Interface.Name) }}
+}
+  {{end}}
+{{end}}
