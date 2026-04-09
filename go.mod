@@ -18,6 +18,3 @@ require (
 	go.opentelemetry.io/otel/metric v1.42.0 // indirect
 	golang.org/x/sys v0.41.0 // indirect
 )
-
-// Local layout under new_org/; remove after tagged releases. CI overrides paths via go mod edit.
-replace github.com/goeventsource/goeventsource v0.0.0 => ../goeventsource

@@ -56,7 +56,7 @@ If you also use middleware that starts spans, avoid double-instrumenting the sam
 
 ## Regenerating code
 
-From this module’s root:
+From this module's root:
 
 ```bash
 go generate ./...
@@ -68,7 +68,3 @@ go generate ./...
 ```bash
 go test ./...
 ```
-
-## Dependency on unpublished `goeventsource`
-
-Add a `replace` directive or work under [`new_org/`](../README.md) with `go.work` until the core module is published.
